@@ -1,0 +1,113 @@
+/* Gaya dashboard - sederhana, satu file. Warna dikumpulkan di :root. */
+:root {
+  --bg: #F5F6F8;
+  --sidebar: #172B4D;
+  --primary: #2563A6;
+  --accent: #E99A42;
+  --text: #252B36;
+  --muted: #667085;
+  --border: #DDE1E7;
+  --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.55;
+}
+
+/* ---------- Layout ---------- */
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 240px; background: var(--sidebar); color: #D6DCE8;
+  display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0;
+}
+.logo { padding: 22px 20px; font-weight: 700; letter-spacing: .06em; color: #fff; font-size: 17px;
+  border-bottom: 1px solid rgba(255,255,255,.12); }
+.logo small { display: block; font-weight: 400; letter-spacing: 0; font-size: 12px; color: #A9B4C8; margin-top: 2px; }
+.nav { list-style: none; margin: 10px 0; padding: 0; flex: 1; }
+.nav a {
+  display: block; padding: 10px 20px; color: #D6DCE8; text-decoration: none;
+  border-left: 3px solid transparent; font-size: 14.5px;
+}
+.nav a:hover { background: rgba(255,255,255,.07); }
+.nav a.aktif { background: rgba(255,255,255,.12); color: #fff; border-left-color: var(--accent); }
+.sidebar-foot { padding: 16px 20px; font-size: 12.5px; color: #A9B4C8; border-top: 1px solid rgba(255,255,255,.12); }
+.main { margin-left: 240px; padding: 28px 36px 40px; flex: 1; min-width: 0; max-width: 1280px; }
+
+/* ---------- Teks ---------- */
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+.deskripsi { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 13.5px; }
+.catatan { background: #FFF6EA; border-left: 3px solid var(--accent); padding: 10px 14px; font-size: 14px; margin: 14px 0; }
+
+/* ---------- Card & grid ---------- */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+.grid { display: grid; gap: 16px; margin-bottom: 18px; }
+.grid.k4 { grid-template-columns: repeat(4, 1fr); }
+.grid.k3 { grid-template-columns: repeat(3, 1fr); }
+.grid.k2 { grid-template-columns: repeat(2, 1fr); }
+.grid .card { margin-bottom: 0; }
+.stat .label { font-size: 13px; color: var(--muted); }
+.stat .nilai { font-size: 22px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+.stat .ket { font-size: 12.5px; color: var(--muted); }
+.chart-box { position: relative; height: 340px; }
+.chart-box.tinggi { height: 400px; }
+.chart-box.pendek { height: 260px; }
+
+/* ---------- Tabel ---------- */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+input[type=text], select {
+  padding: 7px 10px; border: 1px solid var(--border); border-radius: 4px; font: inherit; background: #fff; color: var(--text);
+}
+input[type=text] { min-width: 220px; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.tabel-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: #F0F2F5; font-weight: 600; white-space: nowrap; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { background: #E7EAEF; }
+td.angka, th.angka { text-align: right; font-variant-numeric: tabular-nums; }
+tr.terbaik td { background: #EAF2FB; font-weight: 600; }
+tr.tinggi td { background: #FFF6EA; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--primary); color: #fff; margin-left: 6px; font-weight: 400; }
+.badge.aksen { background: var(--accent); color: #3B2A10; }
+.badge.abu { background: #E4E7EC; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+button { font: inherit; padding: 6px 12px; border: 1px solid var(--border); background: #fff; border-radius: 4px; cursor: pointer; color: var(--text); }
+button:hover:not(:disabled) { background: #F0F2F5; }
+button:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Lain-lain ---------- */
+.metode { border-left: 3px solid var(--primary); padding-left: 14px; margin-bottom: 14px; }
+.metode .rumus { font-family: Consolas, monospace; font-size: 13px; background: #F0F2F5; padding: 4px 8px; border-radius: 3px; display: inline-block; margin-top: 4px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button.aktif { background: var(--primary); color: #fff; border-color: var(--primary); }
+figure { margin: 0; }
+figure img { max-width: 100%; border: 1px solid var(--border); border-radius: 4px; display: block; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.persamaan { font-family: Consolas, monospace; font-size: 20px; color: var(--primary); font-weight: 600; }
+dl.info { display: grid; grid-template-columns: 200px 1fr; gap: 8px 16px; margin: 0; }
+dl.info dt { color: var(--muted); }
+dl.info dd { margin: 0; }
+ul.rapi { margin: 0 0 10px; padding-left: 20px; }
+ul.rapi li { margin-bottom: 4px; }
+
+/* ---------- Responsif (laptop kecil) ---------- */
+@media (max-width: 1100px) {
+  .grid.k4 { grid-template-columns: repeat(2, 1fr); }
+  .grid.k3 { grid-template-columns: 1fr 1fr; }
+  .main { padding: 22px 22px 32px; }
+}
+@media (max-width: 860px) {
+  .sidebar { position: static; width: 100%; }
+  .app { flex-direction: column; }
+  .main { margin-left: 0; }
+  .nav { display: flex; flex-wrap: wrap; }
+  .grid.k2, .grid.k3, .grid.k4 { grid-template-columns: 1fr; }
+  dl.info { grid-template-columns: 1fr; }
+}
